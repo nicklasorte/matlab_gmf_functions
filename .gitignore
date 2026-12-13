@@ -1,0 +1,6 @@
+# No GMF data in this repo: pulls, extracts, and outputs stay out of git.
+data/
+*.xlsx
+*.xls
+*.mat
+*.asv

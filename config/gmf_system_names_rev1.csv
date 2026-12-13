@@ -1,0 +1,27 @@
+equip_name,system_name,source,verify_flag
+ASR-8,ASR-8,GMF XEQ equipment name after clean_gmf_tx_eut_rev1 (GMF_2690_3000_822026.xlsx),
+AN/ASR-8,ASR-8,GMF XEQ equipment name after clean_gmf_tx_eut_rev1,
+ASR-9,ASR-9,GMF XEQ equipment name after clean_gmf_tx_eut_rev1,
+WESASR-9,ASR-9,GMF XEQ equipment name (manufacturer prefix WES),verify
+WESASR9,ASR-9,GMF XEQ equipment name (manufacturer prefix WES),verify
+ASR-11,ASR-11,GMF XEQ equipment name after clean_gmf_tx_eut_rev1,
+AN/GPN-27,GPN-27,GMF XEQ equipment name; equivalent to the ASR-9 (Link Budget Rev 3 Section 1.1),
+AN/GPN-30,GPN-30,GMF XEQ equipment name; equivalent to the ASR-11 (Link Budget Rev 3 Section 1.1),
+AN/GPN-30DASR,GPN-30,GMF XEQ equipment name (DASR suffix),verify
+WSR88D,WSR-88D,GMF XEQ equipment name after clean_gmf_tx_eut_rev1,
+WSR-88D,WSR-88D,GMF XEQ equipment name after clean_gmf_tx_eut_rev1,
+UNSWSR88D,WSR-88D,GMF XEQ equipment name (prefix UNS),
+UNSWSR-88D,WSR-88D,GMF XEQ equipment name (prefix UNS),
+UNSNEXRADWSR88D,WSR-88D,GMF XEQ equipment name,
+UNSNEXRADWSR-88D,WSR-88D,GMF XEQ equipment name,
+AN/WSR88D,WSR-88D,GMF XEQ equipment name,verify
+LABBUILT,LAB BUILT,GMF XEQ equipment name; rev2 driver drops LABBUILT,
+AN/TPS-75,TPS-75,GMF XEQ equipment name; not an ATC or weather radar,
+AN/TPS-075,TPS-75,GMF XEQ equipment name; not an ATC or weather radar,
+AN/TPN-31(ASR),TPN-31,GMF XEQ equipment name (ATNAVICS),verify
+ATNAVICS(ASR),TPN-31,GMF XEQ equipment name (ATNAVICS),verify
+AN/FPS-041,FPS-41,GMF XEQ equipment name,verify
+RAYASR-XM,ASR-XM,GMF XEQ equipment name (manufacturer prefix RAY),verify
+INDASR-NEO,ASR-NEO,GMF XEQ equipment name (manufacturer prefix IND),verify
+ETEWSR0074S,WSR-74S,GMF XEQ equipment name; commercial weather radar (prefix ETE); not a WSR-88D,verify
+ETEDWSR-8500S,DWSR-8500S,GMF XEQ equipment name; commercial weather radar (prefix ETE); not a WSR-88D,verify

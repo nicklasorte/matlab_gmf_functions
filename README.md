@@ -1,1 +1,39 @@
 # matlab_gmf_functions
+
+Reusable MATLAB functions for reading and cleaning Government Master File
+(GMF) frequency assignment records. **No GMF data goes in this repo**: no
+pulls, extracts, serials, or outputs. Tests use synthetic records only.
+
+## Functions
+
+| Function | What it does |
+| --- | --- |
+| `read_gmf_excel_rev1` | Reads the GMF columns most analyses need from an Excel pull, as typed columns, and adds `GmfRow` (file order) |
+| `clean_gmf_rev1` | Short agency names, equipment name from XEQ, comma lists without N/A, first antenna height, standby note from SUP. Vectorized port of `simplify_gmf_agency_name_rev1`, `unique_and_remove_nan_rev1`, `clean_gmf_tx_eut_rev1`, and `clean_gmf_tx_latlon_rev1` from `GMF_Functions` |
+| `name_systems_rev1` | Standard system name by exact lookup of the equipment name in a table |
+| `gmf_log_rev1` | Progress messages to an app text box or the command window |
+
+`config/gmf_system_names_rev1.csv` maps cleaned GMF equipment names to
+system names for 2700-3000 MHz radars. Every row names its source; unsure
+rows are marked in `verify_flag`.
+
+## Use
+
+```matlab
+setup_matlab_gmf_functions_rev1
+gmf = read_gmf_excel_rev1([], "path/to/gmf_pull.xlsx");
+gmf = clean_gmf_rev1([], gmf);
+names = readtable("config/gmf_system_names_rev1.csv", TextType="string");
+gmf = name_systems_rev1([], gmf, names);
+```
+
+Pass `app = []` for headless runs.
+
+## Test
+
+```matlab
+results = runtests("tests")
+```
+
+MATLAB R2025b. First used by `nicklasorte/general_retuning` (2.7 GHz
+retuning link budget, step 1).
