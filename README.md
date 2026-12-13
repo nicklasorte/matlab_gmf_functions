@@ -4,6 +4,17 @@ Reusable MATLAB functions for reading and cleaning Government Master File
 (GMF) frequency assignment records. **No GMF data goes in this repo**: no
 pulls, extracts, serials, or outputs. Tests use synthetic records only.
 
+## Where things live
+
+| Repo | Holds |
+| --- | --- |
+| `matlab_gmf_functions` (this repo, public) | Generic GMF reading, cleaning, and system naming |
+| [matlab_retuning_linkbudget](https://github.com/nicklasorte/matlab_retuning_linkbudget) (public) | Generic radar retuning link budget code that uses these functions |
+| `general_retuning` (private) | The 2.7 GHz study's inputs, GMF pulls, run scripts, and outputs |
+
+The other repos pull this one at a pinned commit with their setup
+functions, so you rarely need to clone it yourself.
+
 ## Functions
 
 | Function | What it does |
@@ -35,5 +46,4 @@ Pass `app = []` for headless runs.
 results = runtests("tests")
 ```
 
-MATLAB R2025b. First used by `nicklasorte/general_retuning` (2.7 GHz
-retuning link budget, step 1).
+MATLAB R2025b.
