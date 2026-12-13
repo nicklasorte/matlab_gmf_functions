@@ -25,3 +25,5 @@ RAYASR-XM,ASR-XM,GMF XEQ equipment name (manufacturer prefix RAY),verify
 INDASR-NEO,ASR-NEO,GMF XEQ equipment name (manufacturer prefix IND),verify
 ETEWSR0074S,WSR-74S,GMF XEQ equipment name; commercial weather radar (prefix ETE); not a WSR-88D,verify
 ETEDWSR-8500S,DWSR-8500S,GMF XEQ equipment name; commercial weather radar (prefix ETE); not a WSR-88D,verify
+AN/FS-18,AN/FS-18,GMF XEQ equipment name; NSF-funded research Doppler weather radar; not a WSR-88D,verify
+WESAR-9,WESAR-9,GMF XEQ equipment name; NSF-funded research Doppler weather radar; not a WSR-88D,verify
