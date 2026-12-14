@@ -11,8 +11,10 @@ Reusable MATLAB functions for GMF records.
   and `.mat`; don't force-add them.
 - No credentials or API keys. Don't copy `api_key.mat` or the Google Maps
   key in commented `plot_google_map` lines from `GMF_Functions`.
-- Keep functions generic. Analysis-specific selection and rules stay in the
-  analysis repo (for example `general_retuning`).
+- Keep functions generic. Analysis-specific selection and rules stay with
+  the analysis that uses them, not here.
+- **Don't mention private repos** by name, link, or file path in code,
+  comments, docs, or commit messages (Nick, December 14, 2026).
 
 ## MATLAB rules
 

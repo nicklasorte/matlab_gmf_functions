@@ -10,7 +10,6 @@ pulls, extracts, serials, or outputs. Tests use synthetic records only.
 | --- | --- |
 | `matlab_gmf_functions` (this repo, public) | Generic GMF reading, cleaning, and system naming |
 | [matlab_retuning_linkbudget](https://github.com/nicklasorte/matlab_retuning_linkbudget) (public) | Generic radar retuning link budget code that uses these functions |
-| `general_retuning` (private) | The 2.7 GHz study's inputs, GMF pulls, run scripts, and outputs |
 
 The other repos pull this one at a pinned commit with their setup
 functions, so you rarely need to clone it yourself.
