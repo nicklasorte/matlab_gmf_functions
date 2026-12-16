@@ -27,3 +27,9 @@ ETEWSR0074S,WSR-74S,GMF XEQ equipment name; commercial weather radar (prefix ETE
 ETEDWSR-8500S,DWSR-8500S,GMF XEQ equipment name; commercial weather radar (prefix ETE); not a WSR-88D,verify
 AN/FS-18,AN/FS-18,GMF XEQ equipment name; NSF-funded research Doppler weather radar; not a WSR-88D,verify
 WESAR-9,WESAR-9,GMF XEQ equipment name; NSF-funded research Doppler weather radar; not a WSR-88D,verify
+AN/TPN-31,TPN-31,GMF XEQ equipment name (ATNAVICS),verify
+AN/TPN-31(V)7,TPN-31,GMF XEQ equipment name (ATNAVICS variant V7),verify
+TPN-31,TPN-31,GMF XEQ equipment name (ATNAVICS; no AN/ prefix),verify
+AN/MPN-14K,MPN-14,GMF XEQ equipment name,verify
+AN/MPN14K,MPN-14,GMF XEQ equipment name (no hyphen),verify
+AN/TPN-24,TPN-24,GMF XEQ equipment name,verify
