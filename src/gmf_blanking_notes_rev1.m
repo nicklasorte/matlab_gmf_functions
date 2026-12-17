@@ -52,17 +52,21 @@ for i = 1:n
     note(i) = strjoin(raw, " | ");
     t = strjoin(txt, " . ");
     s = strings(0, 1);
+    tc = char(t);
+    dig = isstrprop(tc, "digit");
+    stop = find(tc == '.');
+    stop = stop(~(stop > 1 & stop < numel(tc) & dig(max(stop - 1, 1)) & dig(min(stop + 1, numel(tc)))));   % a decimal point isn't a sentence end (red team RT-05)
     for k = strfind(t, "BLANK")
-        a = find(char(extractBefore(t, k)) == '.', 1, "last"); if isempty(a), a = 0; end
-        b = find(char(extractAfter(t, k)) == '.', 1); if isempty(b), b = strlength(t) - k + 1; end
-        s(end + 1) = strtrim(extractBetween(t, a + 1, k + b - 1)); %#ok<AGROW>
+        a = stop(find(stop < k, 1, "last")); if isempty(a), a = 0; end
+        b = stop(find(stop > k, 1)); if isempty(b), b = numel(tc) + 1; end
+        s(end + 1) = strtrim(string(tc(a + 1:b - 1))); %#ok<AGROW>
     end
     s = strjoin(unique(s, "stable"), " | ");
     cond(i) = "required";
     if ~isempty(regexp(s, '\<(MAY|IF|RECOMMEND\w*|AS NECESSARY|DEPENDING)\>', "once")), cond(i) = "conditional"; end
     pt = regexp(s, '(?:\+/-|\+-|PLUS/MINUS)\s*(\d+(?:\.\d+)?)\s*DEG\w*.*?(\d{2})(\d{2})(\d{2})([NS])\s*(\d{3})(\d{2})(\d{2})([EW])', "tokens", "once");
     hw_only = regexp(s, '(?:\+/-|\+-|PLUS/MINUS)\s*(\d+(?:\.\d+)?)', "tokens", "once");
-    sec = regexp(s, '(?<![\d.])(\d{1,3})\s*(?:DEGREES?|DGREES|DEG)?\s*(?:-|TO|AND)\s*(\d{1,3})(?![\d.])', "tokens");
+    sec = regexp(s, '(?<![\d.])(\d{1,3}(?:\.\d+)?)\s*(?:DEGREES?|DGREES|DEG)?\s*(?:-|TO|AND)\s*(\d{1,3}(?:\.\d+)?)(?![\d.])', "tokens");
     if ~isempty(pt)
         kind(i) = "toward_point";
         hw(i) = str2double(pt{1});
