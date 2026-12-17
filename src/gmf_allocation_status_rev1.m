@@ -46,6 +46,9 @@ need = ["sub_band", "service", "primary", "limited_to"];
 if ~all(ismember(need, string(alloc.Properties.VariableNames)))
     error("gmf:allocColumns", "alloc must have columns %s.", strjoin(need, ", "));
 end
+if ~islogical(alloc.primary)
+    error("gmf:allocColumns", "alloc.primary must be logical (convert text such as ""true"" first).");
+end
 names = ["no_allocation", "secondary", "primary"];   % rank 1 < 2 < 3
 lim = string(alloc.limited_to);
 lim(ismissing(lim)) = "";
