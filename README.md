@@ -25,6 +25,7 @@ functions, so you rarely need to clone it yourself.
 | `gmf_occupied_band_rev1` | Lower and upper edge of each record's occupied band: FRQ to FRU for a band record, else FRQ plus or minus half the bandwidth |
 | `gmf_band_overlap_rev1` | Which sub-bands each occupied band overlaps (positive width; a point on an inner edge goes to the sub-band above) |
 | `gmf_allocation_status_rev1` | Primary, secondary, no allocation, or out of range for each record, from a table of allocations with optional user limits |
+| `gmf_system_summary_rev1` | Records, sites (within a tolerance), records with no location, band edges, and value lists for each group of records |
 | `gmf_log_rev1` | Progress messages to an app text box or the command window |
 
 `config/gmf_system_names_rev1.csv` maps cleaned GMF equipment names to

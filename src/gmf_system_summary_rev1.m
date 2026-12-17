@@ -1,0 +1,57 @@
+function S = gmf_system_summary_rev1(app, T, keys, opts)
+%gmf_system_summary_rev1  Records, sites, and band edges for each group of GMF records.
+%
+%   S = gmf_system_summary_rev1(app, T, keys, lat=, lon=, lo=, hi=) groups
+%   the rows of T by the columns named in keys and returns one row per
+%   group with:
+%     n_records       rows in the group
+%     n_sites         distinct locations, where two locations within
+%                     site_tol_deg in both latitude and longitude count as
+%                     one site (default 1e-4 deg, about 11 m)
+%     n_no_location   rows with no latitude or longitude
+%     lo_mhz, hi_mhz  lowest lower edge and highest upper edge
+%   plus, for each column named in lists, its distinct values joined
+%   with ";" and sorted.
+%
+%   Built-ins: findgroups, splitapply, uniquetol (sites), unique.
+
+arguments
+    app
+    T table
+    keys (1,:) string
+    opts.lat (1,1) string
+    opts.lon (1,1) string
+    opts.lo (1,1) string
+    opts.hi (1,1) string
+    opts.lists (1,:) string = string.empty
+    opts.site_tol_deg (1,1) double {mustBePositive} = 1e-4
+end
+
+need = [keys, opts.lat, opts.lon, opts.lo, opts.hi, opts.lists];
+missing = setdiff(need, string(T.Properties.VariableNames));
+if ~isempty(missing)
+    error("gmf:columns", "Table is missing columns: %s.", strjoin(missing, ", "));
+end
+
+[g, S] = findgroups(T(:, keys));
+lat = T.(opts.lat);
+lon = T.(opts.lon);
+has = ~isnan(lat) & ~isnan(lon);
+S.n_records = splitapply(@numel, g, g);
+S.n_sites = zeros(height(S), 1);
+S.n_no_location = zeros(height(S), 1);
+for k = 1:height(S)
+    m = g == k & has;
+    if any(m)
+        S.n_sites(k) = size(uniquetol([lat(m) lon(m)], opts.site_tol_deg, ByRows=true, DataScale=1), 1);
+    end
+    S.n_no_location(k) = sum(g == k & ~has);
+end
+S.lo_mhz = splitapply(@min, T.(opts.lo), g);
+S.hi_mhz = splitapply(@max, T.(opts.hi), g);
+for c = opts.lists
+    v = string(T.(c));
+    S.(c) = splitapply(@(x) strjoin(unique(x(x ~= "" & ~ismissing(x))), ";"), v, g);
+end
+gmf_log_rev1(app, sprintf("Summarized %d records into %d groups", height(T), height(S)));
+end
