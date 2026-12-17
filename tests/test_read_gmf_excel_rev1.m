@@ -56,6 +56,20 @@ classdef test_read_gmf_excel_rev1 < matlab.unittest.TestCase
             testCase.verifyTrue(isnan(out.XLatDD(2)));
         end
 
+        function extraTextColumnsWhenPresent(testCase)
+            % extra_text: AGN is read (made-up remark), NOT isn't in the
+            % file so it's left out without an error.
+            gmf = make_synthetic_gmf_rev1();
+            gmf.AGN = repmat("+TEST REMARK", height(gmf), 1);
+            f = fullfile(testCase.tmp, "x.xlsx");
+            writetable(gmf, f);
+            out = read_gmf_excel_rev1([], f, extra_text=["AGN", "NOT"]);
+            testCase.verifyEqual(out.AGN(1), "+TEST REMARK");
+            testCase.verifyFalse(ismember("NOT", out.Properties.VariableNames));
+            out0 = read_gmf_excel_rev1([], f);
+            testCase.verifyFalse(ismember("AGN", out0.Properties.VariableNames));
+        end
+
         function missingColumnErrors(testCase)
             gmf = make_synthetic_gmf_rev1();
             gmf.XEQ = [];

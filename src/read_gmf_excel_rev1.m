@@ -1,4 +1,4 @@
-function gmf = read_gmf_excel_rev1(app, xlsx_file)
+function gmf = read_gmf_excel_rev1(app, xlsx_file, opts)
 %read_gmf_excel_rev1  Read the GMF columns the link budget needs from an Excel pull.
 %
 %   gmf = read_gmf_excel_rev1(app, xlsx_file) returns a table with one row
@@ -16,8 +16,10 @@ function gmf = read_gmf_excel_rev1(app, xlsx_file)
 %     SUP      supplementary details, where standby frequencies are noted (string)
 %     GmfRow   row number in the pull, which keeps the GMF file order (double)
 %
-%   The pull's other columns are not read. Errors with gmf:columns
-%   if a needed column is missing.
+%   The pull's other columns are not read, except text columns named in
+%   opts.extra_text (for example ["AGN", "NOT"]), read when the pull has
+%   them and left out when it doesn't. Errors with gmf:columns if a
+%   needed column is missing.
 %
 %   Ported from the GMF read in init_start_retuning_2dot7ghz_rev2_linkbudget
 %   (pull_gmf_excel_onedrive_rev2). Built-ins: detectImportOptions,
@@ -26,20 +28,24 @@ function gmf = read_gmf_excel_rev1(app, xlsx_file)
 arguments
     app
     xlsx_file (1,1) string {mustBeFile}
+    opts.extra_text (1, :) string = string.empty
 end
 
 text_vars = ["SER", "Service", "XAL", "XSC", "XAH", "XEQ", "Agency", "SUP"];
 num_vars = ["FRQMHz", "XLatDD", "XLonDD"];
 need = [text_vars, num_vars];
 
+extra = opts.extra_text;
 opts = detectImportOptions(xlsx_file, VariableNamingRule="preserve", TextType="string");
+extra = extra(ismember(extra, string(opts.VariableNames)) & ~ismember(extra, need));
+text_vars = [text_vars, extra];
 missing = setdiff(need, string(opts.VariableNames));
 if ~isempty(missing)
     error("gmf:columns", "GMF file %s is missing columns: %s", ...
         xlsx_file, strjoin(missing, ", "));
 end
 
-opts.SelectedVariableNames = cellstr(need);
+opts.SelectedVariableNames = cellstr([need, extra]);
 opts = setvartype(opts, cellstr(text_vars), "string");
 opts = setvartype(opts, cellstr(num_vars), "double");
 gmf = readtable(xlsx_file, opts);
