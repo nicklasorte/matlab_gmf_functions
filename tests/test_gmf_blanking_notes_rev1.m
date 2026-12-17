@@ -46,6 +46,17 @@ classdef test_gmf_blanking_notes_rev1 < matlab.unittest.TestCase
             testCase.verifySubstring(B.blank_note(7), "BLANKED BETWEEN 301");
         end
 
+        function decimalSectorsKeepTheirDecimals(testCase)
+            % Red team 2026-12-16 RT-05: a decimal point is not a sentence
+            % end, and a sector may have decimals. By hand: two sectors,
+            % 9.5-19.5 and 172.3-182.3; required.
+            T = table("S1", "BLANKING IS REQUIRED 9.5-19.5 AND 172.3-182.3 TRUE NORTH.", VariableNames=["SER", "SUP"]);
+            B = gmf_blanking_notes_rev1([], T);
+            testCase.verifyEqual(B.blank_kind, "sectors");
+            testCase.verifyEqual(B.blank_sectors_deg, "9.5-19.5;172.3-182.3");
+            testCase.verifyEqual(B.blank_condition, "required");
+        end
+
         function onlySupIsEnough(testCase)
             % Without AGN or NOT columns the SUP text alone is read.
             T = table("S1", "SECTOR BLANKING FROM 5 TO 15 DEGREES", VariableNames=["SER", "SUP"]);
