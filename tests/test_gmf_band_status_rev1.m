@@ -93,6 +93,13 @@ classdef test_gmf_band_status_rev1 < matlab.unittest.TestCase
             testCase.verifyEqual(gmf_allocation_status_rev1([], true, "RL", "civil", alloc), "secondary");
         end
 
+        function status_rejects_text_primary(testCase)
+            % primary read from a CSV as text ("true") must be converted
+            % by the caller; the function errors instead of doing string math.
+            alloc = table(1, "A", "true", "", VariableNames=["sub_band", "service", "primary", "limited_to"]);
+            testCase.verifyError(@() gmf_allocation_status_rev1([], true, "A", "x", alloc), "gmf:allocColumns");
+        end
+
         function status_rejects_size_mismatch(testCase)
             alloc = table(1, "A", true, "", VariableNames=["sub_band", "service", "primary", "limited_to"]);
             testCase.verifyError(@() gmf_allocation_status_rev1([], true(2, 1), "A", "x", alloc), "gmf:sizes");
