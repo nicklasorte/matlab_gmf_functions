@@ -32,7 +32,9 @@ classdef test_gmf_band_status_rev1 < matlab.unittest.TestCase
         end
 
         function occupied_band_rejects_bad_sizes(testCase)
-            testCase.verifyError(@() gmf_occupied_band_rev1([], [1; 2], 0, [1; 1]), "gmf:sizes");
+            % A scalar fru or bw applies to every record (documented), so
+            % the mismatch here is bw with 3 values for 2 records.
+            testCase.verifyError(@() gmf_occupied_band_rev1([], [1; 2], 0, [1; 1; 1]), "gmf:sizes");
         end
 
         function overlap_edges_and_points(testCase)
@@ -61,13 +63,14 @@ classdef test_gmf_band_status_rev1 < matlab.unittest.TestCase
                 ["ARNS"; "METAIDS"; "RADIOLOCATION"; "RADIOLOCATION"; "MRNS"; "METAIDS"; "RADIOLOCATION"], ...
                 [true; true; false; true; true; true; true], ...
                 [""; ""; "military"; "military"; ""; "nexrad"; "military"], ...
-                VariableNames=["sub_band", "service", "primary", "limited_to"]);
+                [""; ""; "no_allocation"; "secondary"; ""; "no_allocation"; "secondary"], ...
+                VariableNames=["sub_band", "service", "primary", "limited_to", "others_status"]);
             ov = logical([0 1 0 0;   % 1 ARNS in 2: primary
                           0 1 0 0;   % 2 radiolocation military in 2: secondary (lower case)
                           0 0 1 0;   % 3 radiolocation military in 3: primary
-                          0 0 1 0;   % 4 radiolocation civil in 3: limit not met -> secondary
+                          0 0 1 0;   % 4 radiolocation civil in 3: outside limit, others_status secondary
                           0 0 1 1;   % 5 MRNS band 3 and 4: primary in 3, none in 4 -> least = no_allocation
-                          0 0 1 0;   % 6 METAIDS non-NEXRAD in 3: no_allocation
+                          0 0 1 0;   % 6 METAIDS non-NEXRAD in 3: outside limit, others_status no_allocation
                           0 0 1 0;   % 7 METAIDS NEXRAD in 3: primary
                           0 1 0 0;   % 8 two services ARNS;MOBILE in 2: most protected = primary
                           0 0 0 0;   % 9 no sub-band: out_of_range
@@ -80,6 +83,14 @@ classdef test_gmf_band_status_rev1 < matlab.unittest.TestCase
             testCase.verifyEqual(status, expected);
             % Record 5 per sub-band: "", "", primary, no_allocation.
             testCase.verifyEqual(per_band(5, :), ["", "", "primary", "no_allocation"]);
+        end
+
+        function status_others_default_secondary(testCase)
+            % No others_status column: a record outside the limit gets
+            % "secondary" (documented default). By hand: civil record,
+            % primary row limited to military -> secondary.
+            alloc = table(1, "RL", true, "military", VariableNames=["sub_band", "service", "primary", "limited_to"]);
+            testCase.verifyEqual(gmf_allocation_status_rev1([], true, "RL", "civil", alloc), "secondary");
         end
 
         function status_rejects_size_mismatch(testCase)
