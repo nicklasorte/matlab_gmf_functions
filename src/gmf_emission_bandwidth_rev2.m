@@ -27,7 +27,7 @@ end
 
 ems = ems(:);
 bw_mhz = NaN(numel(ems), 1);
-units = "HKMG";
+units = 'HKMG';
 scale = [1e-6 1e-3 1 1e3];
 for k = 1:numel(ems)
     if ismissing(ems(k))
