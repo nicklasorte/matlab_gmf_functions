@@ -1,5 +1,7 @@
 function bw_mhz = gmf_emission_bandwidth_rev1(app, ems)
 %gmf_emission_bandwidth_rev1  Necessary bandwidth of a record's first emission designator.
+%   Superseded by gmf_emission_bandwidth_rev2 (red team 2026-12-18); kept for reproducibility.
+%
 %
 %   bw_mhz = gmf_emission_bandwidth_rev1(app, ems) reads the first
 %   designator in each GMF emission list (EMS, comma separated) and

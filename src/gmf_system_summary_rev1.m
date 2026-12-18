@@ -1,5 +1,7 @@
 function S = gmf_system_summary_rev1(app, T, keys, opts)
 %gmf_system_summary_rev1  Records, sites, and band edges for each group of GMF records.
+%   Superseded by gmf_system_summary_rev2 (red team 2026-12-18); kept for reproducibility.
+%
 %
 %   S = gmf_system_summary_rev1(app, T, keys, lat=, lon=, lo=, hi=) groups
 %   the rows of T by the columns named in keys and returns one row per
